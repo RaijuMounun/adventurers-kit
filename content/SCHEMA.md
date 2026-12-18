@@ -58,7 +58,7 @@ Abilities: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 
 | Field | Notes |
 | :- | :- |
-| `kind` | `action`, `bonus_action` or `reaction`. |
+| `action_type` | `action`, `bonus_action` or `reaction`. Features and spells use the same field name. |
 
 ### `armor.*` (`equipment/armor.yaml`)
 
@@ -67,6 +67,8 @@ Abilities: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 | `category` | `light`, `medium`, `heavy`, `shield`. |
 | `base_ac` | Base AC (shield: the bonus). |
 | `dex_cap` | `null` = no cap, `0` = Dex not added, `2` = at most +2. |
+| `str_requirement` | Optional. Below this Strength, Speed drops by 3 m. |
+| `stealth_disadvantage` | Optional, `true` if the armor gives Disadvantage on Stealth checks. |
 
 ### `weapon.*` (`equipment/weapons.yaml`)
 
@@ -76,7 +78,8 @@ Abilities: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 | `range` | `melee` or `ranged`. |
 | `damage` | Dice, e.g. `1d8`. |
 | `versatile` | Two-handed damage, optional. |
-| `properties` | `finesse`, `light`, `thrown`, `two_handed`, `heavy`, `loading`. |
+| `properties` | `finesse`, `light`, `thrown`, `two_handed`, `heavy`, `loading`, `ammunition`. |
+| `range_m` | Thrown and ranged weapons: `[normal, long]` in metres (5 ft = 1.5 m). Beyond normal range the attack has Disadvantage. |
 | `mastery` | Id of a mastery in `tables/weapon_masteries.yaml`. |
 
 ### Tables (`tables/*.yaml`)

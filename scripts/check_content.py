@@ -35,9 +35,12 @@ for path in sorted(ROOT.rglob("*.yaml")):
         for field in REQUIRED:
             if not entry.get(field):
                 errors.append(f"{where}: missing '{field}'")
-        eid = entry.get("id", "")
-        if eid and not ID_RE.match(eid):
-            errors.append(f"{where}: bad id '{eid}'")
+        eid = entry.get("id")
+        if eid is None:
+            continue  # already reported as missing
+        if not isinstance(eid, str) or not ID_RE.match(eid):
+            errors.append(f"{where}: bad id {eid!r}")
+            continue
         if eid in ids:
             errors.append(f"{where}: duplicate id '{eid}' (also in {ids[eid]})")
         ids[eid] = where

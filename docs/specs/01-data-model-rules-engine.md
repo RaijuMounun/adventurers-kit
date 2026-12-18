@@ -139,7 +139,7 @@ id: feature.fighter.second_wind
 name: Second Wind
 text_tr: >
   Bonus Action ile soluklanırsın ve 1d10 + Fighter level'ın kadar HP geri kazanırsın.
-action: bonus_action
+action_type: bonus_action
 resource:
   max: {by_level: [2,2,2,3,3]}
   recharge: { short_rest: one, long_rest: all }

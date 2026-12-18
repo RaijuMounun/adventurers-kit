@@ -1,9 +1,9 @@
 # Weapons in the House Rules weapon table (§4), SRD 5.2.1 stats.
 # Attack ability (spec 01 §5): ranged and finesse -> Dex, other melee (thrown or not) -> Str.
 
-- { id: weapon.dagger, name: Dagger, name_tr: Hançer, category: simple, range: melee, damage: 1d4, properties: [finesse, light, thrown], mastery: mastery.nick, source: srd, text_tr: "Hafif ve çevik. Fırlatılabilir." }
-- { id: weapon.handaxe, name: Handaxe, name_tr: El baltası, category: simple, range: melee, damage: 1d6, properties: [light, thrown], mastery: mastery.vex, source: srd, text_tr: "Hafif. Fırlatılabilir." }
-- { id: weapon.spear, name: Spear, name_tr: Mızrak, category: simple, range: melee, damage: 1d6, versatile: 1d8, properties: [thrown], mastery: mastery.sap, source: srd, text_tr: "İki elle tutulursa 1d8. Fırlatılabilir." }
+- { id: weapon.dagger, name: Dagger, name_tr: Hançer, category: simple, range: melee, damage: 1d4, properties: [finesse, light, thrown], range_m: [6, 18], mastery: mastery.nick, source: srd, text_tr: "Hafif ve çevik. Fırlatılabilir." }
+- { id: weapon.handaxe, name: Handaxe, name_tr: El baltası, category: simple, range: melee, damage: 1d6, properties: [light, thrown], range_m: [6, 18], mastery: mastery.vex, source: srd, text_tr: "Hafif. Fırlatılabilir." }
+- { id: weapon.spear, name: Spear, name_tr: Mızrak, category: simple, range: melee, damage: 1d6, versatile: 1d8, properties: [thrown], range_m: [6, 18], mastery: mastery.sap, source: srd, text_tr: "İki elle tutulursa 1d8. Fırlatılabilir." }
 - { id: weapon.mace, name: Mace, name_tr: Gürz, category: simple, range: melee, damage: 1d6, properties: [], mastery: mastery.sap, source: srd, text_tr: "Basit bir topuz." }
 - { id: weapon.quarterstaff, name: Quarterstaff, name_tr: Asa, category: simple, range: melee, damage: 1d6, versatile: 1d8, properties: [], mastery: mastery.topple, source: srd, text_tr: "İki elle tutulursa 1d8." }
 - { id: weapon.shortsword, name: Shortsword, name_tr: Kısa kılıç, category: martial, range: melee, damage: 1d6, properties: [finesse, light], mastery: mastery.vex, source: srd, text_tr: "Hafif ve çevik." }
@@ -13,6 +13,6 @@
 - { id: weapon.battleaxe, name: Battleaxe, name_tr: Savaş baltası, category: martial, range: melee, damage: 1d8, versatile: 1d10, properties: [], mastery: mastery.topple, source: srd, text_tr: "İki elle tutulursa 1d10." }
 - { id: weapon.greataxe, name: Greataxe, name_tr: Büyük balta, category: martial, range: melee, damage: 1d12, properties: [two_handed, heavy], mastery: mastery.cleave, source: srd, text_tr: "İki elle kullanılır, ağır." }
 - { id: weapon.greatsword, name: Greatsword, name_tr: Büyük kılıç, category: martial, range: melee, damage: 2d6, properties: [two_handed, heavy], mastery: mastery.graze, source: srd, text_tr: "İki elle kullanılır, ağır." }
-- { id: weapon.shortbow, name: Shortbow, name_tr: Kısa yay, category: simple, range: ranged, damage: 1d6, properties: [two_handed], mastery: mastery.vex, source: srd, text_tr: "Uzaktan, iki elle." }
-- { id: weapon.longbow, name: Longbow, name_tr: Uzun yay, category: martial, range: ranged, damage: 1d8, properties: [two_handed, heavy], mastery: mastery.slow, source: srd, text_tr: "Uzaktan, iki elle, ağır." }
-- { id: weapon.light_crossbow, name: Light Crossbow, name_tr: Hafif arbalet, category: simple, range: ranged, damage: 1d8, properties: [two_handed, loading], mastery: mastery.slow, source: srd, text_tr: "Uzaktan, iki elle. Her atıştan sonra doldurulur." }
+- { id: weapon.shortbow, name: Shortbow, name_tr: Kısa yay, category: simple, range: ranged, damage: 1d6, properties: [two_handed, ammunition], range_m: [24, 96], mastery: mastery.vex, source: srd, text_tr: "Uzaktan, iki elle." }
+- { id: weapon.longbow, name: Longbow, name_tr: Uzun yay, category: martial, range: ranged, damage: 1d8, properties: [two_handed, heavy, ammunition], range_m: [45, 180], mastery: mastery.slow, source: srd, text_tr: "Uzaktan, iki elle, ağır." }
+- { id: weapon.light_crossbow, name: Light Crossbow, name_tr: Hafif arbalet, category: simple, range: ranged, damage: 1d8, properties: [two_handed, loading, ammunition], range_m: [24, 96], mastery: mastery.slow, source: srd, text_tr: "Uzaktan, iki elle. Her atıştan sonra doldurulur." }
