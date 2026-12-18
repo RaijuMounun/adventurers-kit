@@ -198,7 +198,7 @@ The "deadly fight" flag lives in `CampaignSettings` as a switch the GM turns on 
 - Commands, roles and the event log (spec 04), networking (spec 03), dice rolling (spec 05), UI.
 - Multiclassing (House Rules do not use it; the `LevelRecord.class` field leaves the door open).
 - Exhaustion, encumbrance, ammunition counting, money tracking.
-- Effects of conditions on rolls (the app shows the condition's text; the GM applies it). Revisit after play.
+- Automatic effects of conditions on rolls (decision 2 in section 9).
 
 ## 8. Tests
 
@@ -207,9 +207,9 @@ The "deadly fight" flag lives in `CampaignSettings` as a switch the GM turns on 
 - **Scenario test:** create → damage to 0 → death saves → heal → short rest with 2 Hit Dice → long rest → level-up to 3 with a subclass → numbers match.
 - **Content validation test:** every YAML file in `content/` loads, every referenced id exists.
 
-## 9. Open questions (recommendation first)
+## 9. Decisions (2026-12-18)
 
-1. **Hit point rolls at level-up:** a. the player chooses fixed or rolled on the phone, the server rolls (recommended, matches HR §8); b. always fixed.
-2. **Condition effects:** a. text only in the MVP (recommended: less code, the GM learns the rules); b. the engine applies Advantage/Disadvantage automatically to rolls.
-3. **Content for MVP:** a. only the classes the four players picked, levels 1-5, plus all SRD conditions, skills, actions and the armor/weapon tables (recommended); b. all 12 classes.
-4. **Content format:** a. YAML (recommended: readable, comments allowed, easy for Claude and the GM to write); b. TOML; c. JSON.
+1. **HP at level-up follows HR §8 as written:** the player takes the class's fixed number + Con mod (Fighter 6, Wizard 4...) or rolls the class Hit Die + Con mod and keeps the result. The phone offers both; the server rolls.
+2. **Condition effects:** the MVP shows the condition on the character card with its Turkish text. Automatic effects (e.g. a Poisoned character's roll request comes pre-set to Disadvantage) are a planned follow-up after the MVP is played; the `ConditionId` content gets an optional `effects` field then, with no data migration.
+3. **MVP content:** the classes the four players actually picked, levels 1-5, plus everything every character needs (all conditions, skills, actions, armor and weapon tables). A new class is added as content when a player picks it.
+4. **Content format: YAML.** It allows comments, reads like plain text in a diff, matches the frontmatter the adventure folders use (ADR-11), and `serde_yaml`-style crates read it into the same Rust types. JSON stays the wire and save format.
