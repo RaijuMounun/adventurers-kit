@@ -1,0 +1,20 @@
+# Skills and the ability each uses (House Rules §9, SRD 5.2.1).
+
+- { id: skill.athletics, name: Athletics, ability: str, source: srd, text_tr: "Tırmanmak, itmek, güreşmek, yüzmek." }
+- { id: skill.acrobatics, name: Acrobatics, ability: dex, source: srd, text_tr: "Takla atmak, dengede durmak." }
+- { id: skill.sleight_of_hand, name: Sleight of Hand, ability: dex, source: srd, text_tr: "El çabukluğu, birinin cebinden bir şey aşırmak." }
+- { id: skill.stealth, name: Stealth, ability: dex, source: srd, text_tr: "Sessizce gizlenmek, fark edilmeden ilerlemek." }
+- { id: skill.arcana, name: Arcana, ability: int, source: srd, text_tr: "Büyü ve tuhaf şeyler hakkında bilgi." }
+- { id: skill.history, name: History, ability: int, source: srd, text_tr: "Geçmiş olayları, eski krallıkları, savaşları bilmek." }
+- { id: skill.investigation, name: Investigation, ability: int, source: srd, text_tr: "İpucu aramak ve çözmek." }
+- { id: skill.nature, name: Nature, ability: int, source: srd, text_tr: "Bitkiler, hayvanlar, hava hakkında bilgi.", tags: [orman, hayvan] }
+- { id: skill.religion, name: Religion, ability: int, source: srd, text_tr: "Tanrılar, ayinler, kutsal semboller hakkında bilgi." }
+- { id: skill.animal_handling, name: Animal Handling, ability: wis, source: srd, text_tr: "Hayvanları sakinleştirmek, ata binmek.", tags: [hayvan] }
+- { id: skill.insight, name: Insight, ability: wis, source: srd, text_tr: "Birinin niyetini sezmek, yalanı fark etmek.", tags: [sosyal] }
+- { id: skill.medicine, name: Medicine, ability: wis, source: srd, text_tr: "Yara sarmak, bayılanı ayıltmak, yere düşen birini stabil hale getirmek." }
+- { id: skill.perception, name: Perception, ability: wis, source: srd, text_tr: "Etrafta olanı fark etmek: bir ses, bir iz, pusudaki biri." }
+- { id: skill.survival, name: Survival, ability: wis, source: srd, text_tr: "İz sürmek, yön bulmak, doğada yiyecek ve barınak bulmak.", tags: [orman] }
+- { id: skill.deception, name: Deception, ability: cha, source: srd, text_tr: "Yalan söylemek, kandırmak.", tags: [sosyal] }
+- { id: skill.intimidation, name: Intimidation, ability: cha, source: srd, text_tr: "Korkutmak, tehdit etmek.", tags: [sosyal] }
+- { id: skill.performance, name: Performance, ability: cha, source: srd, text_tr: "Sahne almak: şarkı, dans, hikâye anlatmak.", tags: [sosyal] }
+- { id: skill.persuasion, name: Persuasion, ability: cha, source: srd, text_tr: "İkna etmek, pazarlık yapmak.", tags: [sosyal] }

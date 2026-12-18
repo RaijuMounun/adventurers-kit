@@ -1,0 +1,80 @@
+# Actions in combat (House Rules §4, SRD 5.2.1).
+
+- id: action.attack
+  name: Attack
+  kind: action
+  source: srd
+  text_tr: Bir silahla ya da çıplak elle birine saldırırsın. d20 + saldırı bonusu atılır, hedefin AC'sine eşit veya üstündeyse isabet eder.
+
+- id: action.magic
+  name: Magic
+  kind: action
+  source: srd
+  text_tr: Bir büyü yaparsın ya da büyülü bir eşyayı kullanırsın.
+
+- id: action.dash
+  name: Dash
+  kind: action
+  source: srd
+  text_tr: Bu tur bir kez daha Speed'in kadar hareket edersin, yani iki kat uzağa koşarsın.
+
+- id: action.disengage
+  name: Disengage
+  kind: action
+  source: srd
+  text_tr: Bu tur boyunca hareket ederken düşmanlar sana Opportunity Attack yapamaz. Kavgadan güvenle geri çekilmenin yolu.
+
+- id: action.dodge
+  name: Dodge
+  kind: action
+  source: srd
+  text_tr: Bütün turunu kaçmaya ayırırsın. Bir sonraki turuna kadar sana yapılan saldırılar Disadvantage ile atılır, Dexterity saving throw'larını Advantage ile atarsın.
+
+- id: action.help
+  name: Help
+  kind: action
+  source: srd
+  text_tr: Bir arkadaşına yardım edersin. Bir sonraki check'ini ya da yanındaki düşmana yaptığı saldırıyı Advantage ile atar. Yere düşen birini stabil etmek için DC 10 Wisdom (Medicine) check'i de bununla atılır.
+
+- id: action.hide
+  name: Hide
+  kind: action
+  source: srd
+  text_tr: Görünmeyeceğin bir yere saklanırsın. Dexterity (Stealth) check'i atarsın.
+
+- id: action.ready
+  name: Ready
+  kind: action
+  source: srd
+  text_tr: Bir şeyin olmasını beklersin. "Kapı açılırsa ok atarım" dersin, o şey olunca Reaction'ını harcayıp yaparsın.
+
+- id: action.search
+  name: Search
+  kind: action
+  source: srd
+  text_tr: Etrafı dikkatle ararsın. Genelde Wisdom (Perception) ya da Wisdom (Survival) check'i atılır.
+
+- id: action.study
+  name: Study
+  kind: action
+  source: srd
+  text_tr: Bir şeyi inceleyip hatırlamaya çalışırsın. Genelde Intelligence check'i atılır (Arcana, History, Investigation, Nature, Religion).
+
+- id: action.influence
+  name: Influence
+  kind: action
+  source: srd
+  text_tr: Birini ikna etmeye, kandırmaya ya da korkutmaya çalışırsın. Charisma check'i atılır (Persuasion, Deception, Intimidation, Performance).
+  tags: [sosyal]
+
+- id: action.utilize
+  name: Utilize
+  kind: action
+  source: srd
+  text_tr: "Bir eşyayı kullanırsın: bir kolu çekmek, bir iksiri içmek, bir kapıyı açmak."
+
+- id: action.opportunity_attack
+  name: Opportunity Attack
+  kind: reaction
+  source: srd
+  text_tr: Yanındaki (1,5 metre içindeki) bir düşman Disengage yapmadan uzaklaşırsa, Reaction'ını harcayıp ona bir kez vurursun.
