@@ -8,7 +8,7 @@ import sys
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "content"
-ID_RE = re.compile(r"^[a-z]+(\.[a-z0-9_]+)+$")
+ID_RE = re.compile(r"^[a-z][a-z_]*(\.[a-z0-9_]+)+$")
 REQUIRED = ("id", "name", "source", "text_tr")
 
 errors = []
@@ -47,7 +47,7 @@ for path in sorted(ROOT.rglob("*.yaml")):
         entries.append((where, entry))
 
 REF_RE = re.compile(
-    r"^(class|subclass|feature|feat|skill|mastery|weapon|armor|condition|action|spell|species|background)\.[a-z0-9_.]+$"
+    r"^(class|subclass|feature|feat|skill|mastery|weapon|armor|condition|action|spell|spell_list|species|background)\.[a-z0-9_.]+$"
 )
 
 
