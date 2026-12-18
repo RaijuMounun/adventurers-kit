@@ -157,6 +157,53 @@ Several modifiers on one target: numbers add up, `crit_range` takes the lowest v
 
 `when`: `wearing_armor`, `no_armor`, `no_heavy_armor`, `no_shield`. A modifier the engine cannot apply yet is still shown in the feature's text; the GM applies it.
 
-### Spells, species, backgrounds
+### `spell.*` (`spells/<name>.yaml`, one spell per file)
 
-Field lists are added with the first content of each kind.
+One file per spell, so classes that share a spell (Cure Wounds: Bard, Cleric, Druid, Paladin, Ranger) never edit the same file. Only spells of level 0-3 (the highest a level-5 character casts).
+
+| Field | Notes |
+| :- | :- |
+| `level` | 0 for a cantrip, 1-3. |
+| `school` | Abjuration, Conjuration, Divination, Enchantment, Evocation, Illusion, Necromancy, Transmutation. |
+| `casting_time` | `action`, `bonus_action`, `reaction`, or minutes/hours as text (`"1 minute"`). |
+| `ritual` | `true` if it can be cast as a Ritual. |
+| `range_m` | Metres (5 ft = 1.5 m), or `self`, `touch`. |
+| `area` | Optional: `{shape: cone \| sphere \| line \| cube \| cylinder \| emanation, size_m: <number>}`. |
+| `components` | `{v: true, s: true, m: "text"}` (`m: null` if none); `m_cost: true` if the material has a gold cost. |
+| `duration` | `instant`, or text (`"1 minute"`, `"8 hours"`). |
+| `concentration` | `true` if it needs Concentration. |
+| `resolution` | `attack` (spell attack roll), `{save: <ability>}`, `auto` (always works), or `none`. |
+| `damage` | Optional: `{dice: "1d10", type: fire}`, or a list of these for spells with two parts (Ice Knife). `type` may be a list: the caster picks one (Chromatic Orb). Cantrips also `scaling: {5: "2d10"}` (House Rules §5: cantrips grow at level 5). |
+| `heal` | Optional: dice, e.g. `"2d8"` (the casting modifier is named in the text). |
+| `higher_levels_tr` | Optional: what changes with a higher slot, in Turkish. |
+| `text_tr` | What it does at the table, in our own words, short sentences, with numbers. |
+| `tags` | Context tags for the v0.3 helper (e.g. Speak with Animals: `[hayvan, orman]`). |
+
+### `spell_list.*` (`spell_lists/<class>.yaml`)
+
+| Field | Notes |
+| :- | :- |
+| `spells` | Spell ids of levels 0-3 on that class's list in the SRD 5.2.1. |
+
+The class's `spellcasting.list` points to it.
+
+### `species.*` (`species/<name>.yaml`) and `background.*` (`backgrounds/<name>.yaml`)
+
+| Field | Notes |
+| :- | :- |
+| `size` | Species: `small`, `medium`, or `[small, medium]` if the player picks. |
+| `speed_m` | Species: Speed in metres. |
+| `traits` | Species: feature ids, written as `feature.<species>.<trait>` in `features/species.yaml`. |
+| `ability_options` | Background: the three abilities the +2/+1 or +1/+1/+1 goes into. |
+| `skills` | Background: two skill ids. |
+| `tool` | Background: tool name as text. |
+| `feat` | Background: an origin feat id. |
+
+**Choices outside classes.** A species, background or feat entry may have `choices`, in the same shape as a class level's choices. Two extra choice types cover them:
+
+| `type` | Extra fields | Meaning |
+| :- | :- | :- |
+| `option` | `name_tr`, `from: [feature ids]` | Pick one of these trait bundles: Elf lineage, Dragonborn ancestry, Tiefling legacy, Gnome lineage, Goliath ancestry. Each option is a feature with its own text and modifiers. |
+| `spell_list_pick` | `from: [spell_list ids]` | Pick which class list later `spells` choices come from (Magic Initiate). |
+
+Existing types also apply here: `skills` (Human's Skillful), `feat` with `category: origin` (Human's Versatile), `spells` (Magic Initiate's cantrips and level-1 spell).
