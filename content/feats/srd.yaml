@@ -1,0 +1,47 @@
+# Feats needed by the classes so far (SRD 5.2.1). Turkish text in our own words.
+# More SRD feats (origin feats, other general feats) are added with the classes and backgrounds that use them.
+
+- id: feat.ability_score_improvement
+  name: Ability Score Improvement
+  source: srd
+  category: general
+  prerequisite: { level: 4 }
+  repeatable: true
+  text_tr: >
+    Bir özelliğine +2 ya da iki özelliğine +1 eklersin. Bir özellik en fazla 20 olabilir.
+    Modifier değişirse o özelliği kullanan bütün sayılar da güncellenir.
+
+- id: feat.archery
+  name: Archery
+  source: srd
+  category: fighting_style
+  tags: [fighting_style]
+  text_tr: Uzaktan silahlarla yaptığın saldırılara +2 eklersin.
+  modifiers:
+    - { target: ranged_weapon_attack, value: 2 }
+
+- id: feat.defense
+  name: Defense
+  source: srd
+  category: fighting_style
+  tags: [fighting_style]
+  text_tr: Hafif, orta ya da ağır zırh giyerken AC'ne +1 eklenir.
+  modifiers:
+    - { target: ac, value: 1, when: wearing_armor }
+
+- id: feat.great_weapon_fighting
+  name: Great Weapon Fighting
+  source: srd
+  category: fighting_style
+  tags: [fighting_style]
+  text_tr: >
+    İki elle tuttuğun bir yakın dövüş silahıyla hasar atarken zarlarda gelen 1 ve 2'leri 3 sayarsın.
+    Silahın iki elle kullanılan (Two-Handed) ya da iki elle de tutulabilen (Versatile) bir silah olması gerekir.
+
+- id: feat.two_weapon_fighting
+  name: Two-Weapon Fighting
+  source: srd
+  category: fighting_style
+  tags: [fighting_style]
+  text_tr: >
+    Light silahla ekstra bir saldırı yaptığında, o saldırının hasarına da modifier'ını eklersin.
