@@ -1,6 +1,6 @@
 # Spec 01: data model and rules engine
 
-Status: **draft, awaiting GM approval** (2026-12-18)
+Status: **approved by the GM** (2026-12-18)
 Depends on: [pre-production](../pre-production.md) (ADR-5, ADR-6, ADR-7, ADR-7b, ADR-13)
 
 ## 1. Goal
