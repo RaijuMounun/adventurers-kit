@@ -7,7 +7,7 @@ Content files describe game rules as data (spec 01, section 4). The engine reads
 | Layer | Where | What |
 | :- | :- | :- |
 | SRD | `content/` in this repo | SRD 5.2.1 material only (CC-BY 4.0). |
-| Local pack | `%APPDATA%\AdventurersKit\content\` (never committed) | 2024 Player's Handbook material, written as short Turkish explanations in our own words with `source: "phb p.<page>"`. |
+| Local pack | Folder set in the app's settings; this table keeps it in the private trpg repo under `app-content/`. Never committed to this public repo. | 2024 Player's Handbook material, written as short Turkish explanations in our own words with `source: "phb p.<page>"`. |
 
 Both layers use this schema. An entry in the local pack with the same `id` replaces the SRD entry; a new `id` adds one.
 
@@ -101,12 +101,12 @@ Abilities: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 | `levels` | Map of class level (1-5) to `{features: [feature ids], choices: [...]}`. |
 | `subclasses` | Subclass ids. |
 
-**Choices** a level asks the player to make (the level-up plan in spec 01 reads them):
+**Choices** a level asks the player to make. Each choice belongs to the level where the pick happens; the level-up plan (spec 01) reads only the new level's entry, so a pick that recurs (a fourth mastery weapon at level 4) is listed again at that level:
 
 | `type` | Extra fields | Meaning |
 | :- | :- | :- |
-| `feat` | `tag`, `count` | Pick feats with that tag (e.g. `fighting_style`). |
-| `weapon_mastery` | `count` (formula) | Total weapons with mastery; when the formula rises, the player picks one more. |
+| `feat` | `category`, `count` | Pick feats of that category (e.g. `fighting_style`). |
+| `weapon_mastery` | `count` | Pick this many more weapons whose mastery the character can use. |
 | `subclass` | | Pick one of the class's subclasses. |
 | `asi_or_feat` | | Ability Score Improvement or a general feat (House Rules §8, level 4). |
 | `skills` | `count`, `from` | Extra skill proficiencies. |
@@ -152,6 +152,8 @@ A modifier changes a derived number (spec 01, section 5). Each is `{target, valu
 | `ranged_weapon_attack`, `melee_weapon_attack` | Attack rolls with that kind of weapon. |
 | `skill.<name>` | One skill's checks. |
 | `save.<ability>` | One saving throw. |
+
+Several modifiers on one target: numbers add up, `crit_range` takes the lowest value, `advantage` is a flag (more than one source still means one Advantage).
 
 `when`: `wearing_armor`, `no_armor`, `no_heavy_armor`, `no_shield`. A modifier the engine cannot apply yet is still shown in the feature's text; the GM applies it.
 

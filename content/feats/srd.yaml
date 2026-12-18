@@ -15,7 +15,6 @@
   name: Archery
   source: srd
   category: fighting_style
-  tags: [fighting_style]
   text_tr: Uzaktan silahlarla yaptığın saldırılara +2 eklersin.
   modifiers:
     - { target: ranged_weapon_attack, value: 2 }
@@ -24,7 +23,6 @@
   name: Defense
   source: srd
   category: fighting_style
-  tags: [fighting_style]
   text_tr: Hafif, orta ya da ağır zırh giyerken AC'ne +1 eklenir.
   modifiers:
     - { target: ac, value: 1, when: wearing_armor }
@@ -33,7 +31,6 @@
   name: Great Weapon Fighting
   source: srd
   category: fighting_style
-  tags: [fighting_style]
   text_tr: >
     İki elle tuttuğun bir yakın dövüş silahıyla hasar atarken zarlarda gelen 1 ve 2'leri 3 sayarsın.
     Silahın iki elle kullanılan (Two-Handed) ya da iki elle de tutulabilen (Versatile) bir silah olması gerekir.
@@ -42,6 +39,5 @@
   name: Two-Weapon Fighting
   source: srd
   category: fighting_style
-  tags: [fighting_style]
   text_tr: >
     Light silahla ekstra bir saldırı yaptığında, o saldırının hasarına da modifier'ını eklersin.

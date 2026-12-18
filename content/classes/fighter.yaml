@@ -21,8 +21,8 @@
     1:
       features: [feature.fighter.fighting_style, feature.fighter.second_wind, feature.fighter.weapon_mastery]
       choices:
-        - { type: feat, tag: fighting_style, count: 1 }
-        - { type: weapon_mastery, count: {by_level: [3, 3, 3, 4, 4]} }
+        - { type: feat, category: fighting_style, count: 1 }
+        - { type: weapon_mastery, count: 3 }
     2:
       features: [feature.fighter.action_surge, feature.fighter.tactical_mind]
     3:
@@ -31,7 +31,7 @@
     4:
       choices:
         - { type: asi_or_feat }
-      # Weapon Mastery count rises 3 -> 4 here via the level-1 formula; level-up asks for one more pick.
+        - { type: weapon_mastery, count: 1 }   # one more weapon: 3 -> 4
     5:
       features: [feature.fighter.extra_attack, feature.fighter.tactical_shift]
   subclasses: [subclass.fighter.champion]
