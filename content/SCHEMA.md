@@ -168,11 +168,12 @@ One file per spell, so classes that share a spell (Cure Wounds: Bard, Cleric, Dr
 | `casting_time` | `action`, `bonus_action`, `reaction`, or minutes/hours as text (`"1 minute"`). |
 | `ritual` | `true` if it can be cast as a Ritual. |
 | `range_m` | Metres (5 ft = 1.5 m), or `self`, `touch`. |
+| `area` | Optional: `{shape: cone \| sphere \| line \| cube \| cylinder \| emanation, size_m: <number>}`. |
 | `components` | `{v: true, s: true, m: "text"}` (`m: null` if none); `m_cost: true` if the material has a gold cost. |
 | `duration` | `instant`, or text (`"1 minute"`, `"8 hours"`). |
 | `concentration` | `true` if it needs Concentration. |
 | `resolution` | `attack` (spell attack roll), `{save: <ability>}`, `auto` (always works), or `none`. |
-| `damage` | Optional: `{dice: "1d10", type: fire}`; cantrips also `scaling: {5: "2d10"}` (House Rules §5: cantrips grow at level 5). |
+| `damage` | Optional: `{dice: "1d10", type: fire}`, or a list of these for spells with two parts (Ice Knife). `type` may be a list: the caster picks one (Chromatic Orb). Cantrips also `scaling: {5: "2d10"}` (House Rules §5: cantrips grow at level 5). |
 | `heal` | Optional: dice, e.g. `"2d8"` (the casting modifier is named in the text). |
 | `higher_levels_tr` | Optional: what changes with a higher slot, in Turkish. |
 | `text_tr` | What it does at the table, in our own words, short sentences, with numbers. |
@@ -197,3 +198,12 @@ The class's `spellcasting.list` points to it.
 | `skills` | Background: two skill ids. |
 | `tool` | Background: tool name as text. |
 | `feat` | Background: an origin feat id. |
+
+**Choices outside classes.** A species, background or feat entry may have `choices`, in the same shape as a class level's choices. Two extra choice types cover them:
+
+| `type` | Extra fields | Meaning |
+| :- | :- | :- |
+| `option` | `name_tr`, `from: [feature ids]` | Pick one of these trait bundles: Elf lineage, Dragonborn ancestry, Tiefling legacy, Gnome lineage, Goliath ancestry. Each option is a feature with its own text and modifiers. |
+| `spell_list_pick` | `from: [spell_list ids]` | Pick which class list later `spells` choices come from (Magic Initiate). |
+
+Existing types also apply here: `skills` (Human's Skillful), `feat` with `category: origin` (Human's Versatile), `spells` (Magic Initiate's cantrips and level-1 spell).
