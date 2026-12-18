@@ -1,0 +1,11 @@
+# Weapon Mastery properties (House Rules §4, SRD 5.2.1).
+# Only characters whose class grants Weapon Mastery use them, for the weapons they picked.
+
+- { id: mastery.cleave, name: Cleave, source: srd, text_tr: "Yakın dövüşte birine vurduğunda, onun dibindeki ikinci bir düşmana da saldırabilirsin. Bu ikinci vuruşun hasarına modifier eklenmez. Turda bir kez." }
+- { id: mastery.graze, name: Graze, source: srd, text_tr: "Iskalasan bile hedefe, saldırıda kullandığın modifier kadar hasar verirsin." }
+- { id: mastery.nick, name: Nick, source: srd, text_tr: "Light silahla yapılan ekstra saldırıyı Bonus Action harcamadan yaparsın. Turda bir kez." }
+- { id: mastery.push, name: Push, source: srd, text_tr: "Vurduğun hedefi 3 metre geriye itebilirsin." }
+- { id: mastery.sap, name: Sap, source: srd, text_tr: "Vurduğun hedef bir sonraki saldırısını Disadvantage ile atar." }
+- { id: mastery.slow, name: Slow, source: srd, text_tr: "Vurduğun hedefin Speed'i bir sonraki turuna kadar 3 metre azalır." }
+- { id: mastery.topple, name: Topple, source: srd, text_tr: "Vurduğun hedef Constitution saving throw atar, tutturamazsa yere düşer (Prone)." }
+- { id: mastery.vex, name: Vex, source: srd, text_tr: "Vurduğun hedefe bir sonraki saldırını Advantage ile atarsın." }

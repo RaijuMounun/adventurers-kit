@@ -1,0 +1,10 @@
+# Armor (House Rules §4 armor table, SRD 5.2.1).
+# dex_cap: null = full Dex modifier, 0 = Dex not added, 2 = at most +2.
+
+- { id: armor.leather, name: Leather Armor, name_tr: Deri zırh, category: light, base_ac: 11, dex_cap: null, source: srd, text_tr: "Hafif zırh. AC 11 + Dexterity modifier." }
+- { id: armor.studded_leather, name: Studded Leather Armor, name_tr: Çivili deri, category: light, base_ac: 12, dex_cap: null, source: srd, text_tr: "Hafif zırh. AC 12 + Dexterity modifier." }
+- { id: armor.hide, name: Hide Armor, name_tr: Post zırh, category: medium, base_ac: 12, dex_cap: 2, source: srd, text_tr: "Orta zırh. AC 12 + Dexterity modifier (en fazla +2)." }
+- { id: armor.chain_shirt, name: Chain Shirt, name_tr: Zincir gömlek, category: medium, base_ac: 13, dex_cap: 2, source: srd, text_tr: "Orta zırh. AC 13 + Dexterity modifier (en fazla +2)." }
+- { id: armor.scale_mail, name: Scale Mail, name_tr: Pullu zırh, category: medium, base_ac: 14, dex_cap: 2, stealth_disadvantage: true, source: srd, text_tr: "Orta zırh. AC 14 + Dexterity modifier (en fazla +2). Stealth check'leri Disadvantage ile atılır." }
+- { id: armor.chain_mail, name: Chain Mail, name_tr: Zincir zırh, category: heavy, base_ac: 16, dex_cap: 0, str_requirement: 13, stealth_disadvantage: true, source: srd, text_tr: "Ağır zırh. AC 16, Dexterity eklenmez. Strength 13'ün altındaysa Speed 3 metre düşer. Stealth check'leri Disadvantage ile atılır." }
+- { id: armor.shield, name: Shield, name_tr: Kalkan, category: shield, base_ac: 2, dex_cap: 0, source: srd, text_tr: "AC'ye +2 ekler. Bir eli doldurur." }

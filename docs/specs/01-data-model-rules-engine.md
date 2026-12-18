@@ -139,7 +139,7 @@ id: feature.fighter.second_wind
 name: Second Wind
 text_tr: >
   Bonus Action ile soluklanırsın ve 1d10 + Fighter level'ın kadar HP geri kazanırsın.
-action: bonus_action
+action_type: bonus_action
 resource:
   max: {by_level: [2,2,2,3,3]}
   recharge: { short_rest: one, long_rest: all }
@@ -160,7 +160,7 @@ All in `rules::derive`, each returns a value plus a short *breakdown* ("d20 + 3 
 | Proficiency bonus | +2 at levels 1-4, +3 at 5 | HR §3, §8 |
 | Saving throw | mod + prof if proficient | HR §1 |
 | Skill | mod + prof if proficient, + prof again with expertise | HR §9 |
-| Passive Perception | 10 + Perception | full 5e, not in House Rules yet: add one line there before implementing |
+| Passive Perception | 10 + Perception | HR §9 |
 | Max HP | level 1: hit die max + Con; each later level: fixed or rolled + Con; recomputed when Con changes | HR §8 |
 | Hit Dice | count = level, die = class hit die | HR §7 |
 | AC | best of the base formulas that apply (armor, unarmored, feature) + shield if that formula allows it (`allows_shield: false` e.g. Monk's Unarmored Defense) + modifiers | HR §4 armor table |

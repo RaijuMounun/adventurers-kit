@@ -1,0 +1,140 @@
+# Conditions (SRD 5.2.1, Rules Glossary). Turkish text in our own words.
+# A condition is a temporary state on a character: it lasts until the effect
+# that caused it ends or the GM removes it.
+
+- id: condition.blinded
+  name: Blinded
+  source: srd
+  summary_tr: Göremiyor. Saldırıları dezavantajlı, ona yapılan saldırılar avantajlı.
+  text_tr: >
+    Karakter göremez. Görmeyi gerektiren her check'te otomatik başarısız olur.
+    Onun saldırıları Disadvantage ile atılır, ona yapılan saldırılar ise Advantage ile.
+  tags: [karanlık]
+
+- id: condition.charmed
+  name: Charmed
+  source: srd
+  summary_tr: Büyüleyene saldıramaz. Büyüleyen onunla konuşurken avantajlı.
+  text_tr: >
+    Karakter onu büyüleyen kişiye saldıramaz, ona zarar veren bir büyü ya da yetenek kullanamaz.
+    Büyüleyen kişi, onu ikna etmeye ya da kandırmaya çalışırken check'lerini Advantage ile atar.
+  tags: [sosyal]
+
+- id: condition.deafened
+  name: Deafened
+  source: srd
+  summary_tr: Duyamıyor.
+  text_tr: >
+    Karakter duyamaz. Duymayı gerektiren her check'te otomatik başarısız olur.
+
+- id: condition.exhaustion
+  name: Exhaustion
+  source: srd
+  summary_tr: Bitkin. Her seviye zarları ve hızı düşürür.
+  text_tr: >
+    Bitkinliğin seviyeleri vardır, her yeni bitkinlik bir seviye ekler.
+    Her seviye için karakterin bütün d20 zarlarından 2 düşülür ve Speed'i 1,5 metre azalır.
+    Her Long Rest bir seviye siler. 6. seviyede karakter ölür.
+    House Rules bu kuralı kullanmıyor; GM isterse açıklama için burada duruyor.
+
+- id: condition.frightened
+  name: Frightened
+  source: srd
+  summary_tr: Korkmuş. Korkunun kaynağını görürken check ve saldırıları dezavantajlı.
+  text_tr: >
+    Korkunun kaynağı görüş alanındayken karakter check'lerini ve saldırılarını Disadvantage ile atar.
+    Korkunun kaynağına kendi isteğiyle yaklaşamaz.
+
+- id: condition.grappled
+  name: Grappled
+  source: srd
+  summary_tr: Yakalanmış. Hareket edemez.
+  text_tr: >
+    Karakteri biri sıkıca tutuyor. Speed'i 0 olur, hiçbir şey bunu artıramaz.
+    Kendisini tutan dışında birine yaptığı saldırılar Disadvantage ile atılır.
+    Tutan kişi hareket ederken onu sürükleyebilir.
+
+- id: condition.incapacitated
+  name: Incapacitated
+  source: srd
+  summary_tr: Hiçbir şey yapamaz, konuşamaz.
+  text_tr: >
+    Karakter action, Bonus Action ya da Reaction yapamaz ve konuşamaz.
+    Sürdürdüğü bir Concentration büyüsü varsa biter.
+    Initiative atarken bu durumdaysa Disadvantage ile atar.
+
+- id: condition.invisible
+  name: Invisible
+  source: srd
+  summary_tr: Görünmez. Saldırıları avantajlı, ona yapılan saldırılar dezavantajlı.
+  text_tr: >
+    Karakter görünmez, üstündeki eşyalar da görünmez.
+    Onun saldırıları Advantage ile, ona yapılan saldırılar Disadvantage ile atılır.
+    Onu bir şekilde görebilen biri için bu fayda geçmez.
+    Initiative atarken görünmezse Advantage ile atar.
+
+- id: condition.paralyzed
+  name: Paralyzed
+  source: srd
+  summary_tr: Felçli. Kımıldayamaz, yakından gelen her isabet Critical Hit.
+  text_tr: >
+    Karakter Incapacitated olur ve Speed'i 0'dır.
+    Strength ve Dexterity saving throw'larında otomatik başarısız olur.
+    Ona yapılan saldırılar Advantage ile atılır.
+    1,5 metre içinden gelen her isabetli saldırı Critical Hit sayılır.
+
+- id: condition.petrified
+  name: Petrified
+  source: srd
+  summary_tr: Taşa dönmüş.
+  text_tr: >
+    Karakter üstündekilerle birlikte taşa döner. Incapacitated olur, Speed'i 0'dır.
+    Strength ve Dexterity saving throw'larında otomatik başarısız olur.
+    Ona yapılan saldırılar Advantage ile atılır, ama her hasarın sadece yarısını alır.
+    Zehirden etkilenmez.
+
+- id: condition.poisoned
+  name: Poisoned
+  source: srd
+  summary_tr: Zehirli. Saldırıları ve check'leri dezavantajlı.
+  text_tr: >
+    Karakter saldırılarını ve check'lerini Disadvantage ile atar.
+    Saving throw'ları etkilenmez.
+
+- id: condition.prone
+  name: Prone
+  source: srd
+  summary_tr: Yerde. Kendi saldırıları dezavantajlı, yakından vuranlar avantajlı.
+  text_tr: >
+    Karakter yerde yatıyor. Ya sürünerek ilerler ya da Speed'inin yarısını harcayıp ayağa kalkar.
+    Kendi saldırıları Disadvantage ile atılır.
+    1,5 metre içinden ona saldıran Advantage ile, daha uzaktan saldıran Disadvantage ile atar.
+
+- id: condition.restrained
+  name: Restrained
+  source: srd
+  summary_tr: Bağlanmış ya da sıkışmış. Hareket edemez, saldırıları dezavantajlı.
+  text_tr: >
+    Karakter bir ağa, sarmaşığa ya da zincire takılmış. Speed'i 0 olur.
+    Onun saldırıları Disadvantage ile, ona yapılan saldırılar Advantage ile atılır.
+    Dexterity saving throw'larını Disadvantage ile atar.
+
+- id: condition.stunned
+  name: Stunned
+  source: srd
+  summary_tr: Sersemlemiş. Hiçbir şey yapamaz.
+  text_tr: >
+    Karakter Incapacitated olur.
+    Strength ve Dexterity saving throw'larında otomatik başarısız olur.
+    Ona yapılan saldırılar Advantage ile atılır.
+
+- id: condition.unconscious
+  name: Unconscious
+  source: srd
+  summary_tr: Baygın. Yere düşer, yakından gelen her isabet Critical Hit.
+  text_tr: >
+    Karakter bayılır, elindekileri düşürür ve yere yığılır. Incapacitated ve Prone olur, Speed'i 0'dır.
+    Strength ve Dexterity saving throw'larında otomatik başarısız olur.
+    Ona yapılan saldırılar Advantage ile atılır.
+    1,5 metre içinden gelen her isabetli saldırı Critical Hit sayılır.
+    Kendine geldiğinde hâlâ yerdedir (Prone).
