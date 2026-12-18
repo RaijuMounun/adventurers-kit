@@ -68,18 +68,19 @@ struct Character {
 
 ```rust
 struct PlayState {
-    hp_current: i32,
+    damage_taken: u32,                // current HP = max HP − damage_taken (floored at 0)
     hp_temp: i32,
     hit_dice_spent: u8,
     resources: Map<ResourceId, u8>,   // uses SPENT (not remaining), so a max change never breaks it
-    slots_spent: [u8; 9],             // index 0 = level-1 slots; Warlock pact slots are a resource
+    slots_spent: [u8; 9],             // index 0 = level-1 slots
+    pact_slots_spent: u8,             // Warlock: count and slot level come from the pact table
     conditions: Set<ConditionId>,     // Unconscious, Prone, Poisoned...
     concentration: Option<ContentId>, // the spell being concentrated on
     death_saves: DeathSaves,          // successes, failures, stable
 }
 ```
 
-Storing *spent* counts (not remaining) is deliberate: when the maximum changes (level-up, a Charisma increase), current values stay correct with no migration.
+Storing *spent* counts and damage taken (not remaining) is deliberate: when a maximum changes (level-up, a Charisma or Constitution change), current values stay correct with no migration. A character at full HP who gains a level is still at full HP.
 
 ### 3.3 Level records
 
@@ -104,7 +105,7 @@ A small, closed set, so content never needs code:
 
 | Formula | Meaning | Example |
 | :- | :- | :- |
-| `3` | fixed | Channel Divinity uses at level 2 |
+| `2` | fixed | Channel Divinity uses at level 2 |
 | `{by_level: [2,2,3,3,3]}` | by class level 1..5 | Rage uses |
 | `{ability_mod: cha, min: 1}` | ability modifier | Bardic Inspiration uses |
 | `prof` | proficiency bonus | Alert feat on Initiative |
@@ -140,7 +141,7 @@ text_tr: >
   Bonus Action ile soluklanırsın ve 1d10 + Fighter level'ın kadar HP geri kazanırsın.
 action: bonus_action
 resource:
-  max: {by_level: [2,2,3,3,3]}
+  max: {by_level: [2,2,2,3,3]}
   recharge: { short_rest: one, long_rest: all }
 modifiers: []          # e.g. [{target: initiative, value: prof}] for Alert
 tags: []               # for the v0.3 context helper, e.g. [orman, hayvan]
@@ -159,13 +160,13 @@ All in `rules::derive`, each returns a value plus a short *breakdown* ("d20 + 3 
 | Proficiency bonus | +2 at levels 1-4, +3 at 5 | HR §3, §8 |
 | Saving throw | mod + prof if proficient | HR §1 |
 | Skill | mod + prof if proficient, + prof again with expertise | HR §9 |
-| Passive Perception | 10 + Perception | full 5e term, shown on sheet |
+| Passive Perception | 10 + Perception | full 5e, not in House Rules yet: add one line there before implementing |
 | Max HP | level 1: hit die max + Con; each later level: fixed or rolled + Con; recomputed when Con changes | HR §8 |
 | Hit Dice | count = level, die = class hit die | HR §7 |
-| AC | best of the base formulas that apply (armor, unarmored, feature) + shield + modifiers | HR §4 armor table |
+| AC | best of the base formulas that apply (armor, unarmored, feature) + shield if that formula allows it (`allows_shield: false` e.g. Monk's Unarmored Defense) + modifiers | HR §4 armor table |
 | Initiative | Dex mod + modifiers | HR §3 |
 | Speed | species speed + modifiers, shown in metres (5 ft = 1.5 m) | HR §3 |
-| Weapon attack | Str or Dex mod (Dex for finesse/ranged, best of both for finesse) + prof if trained | HR §4 |
+| Weapon attack | ranged and finesse weapons: Dex mod; all other melee weapons, thrown or not: Str mod; + prof if trained (not for improvised weapons). Unarmed strike: Str mod + prof to hit, 1 + Str damage | HR §4 |
 | Weapon damage | weapon die + same mod; mastery text if the class has that weapon's mastery | HR §4 |
 | Spell save DC | 8 + prof + casting mod | HR §5 |
 | Spell attack | prof + casting mod | HR §5 |
@@ -178,12 +179,12 @@ Each is a pure function in `rules::ops`, returns the new state or a `RuleError` 
 
 | Operation | Behaviour | Source |
 | :- | :- | :- |
-| `damage(n)` | temp HP first, then HP; at 0 HP: Unconscious, death saves start; damage at 0 HP adds one failure (two on a critical); triggers a Concentration reminder (DC = max(10, n/2)) | HR §5, §6 |
-| `heal(n)` | up to max; from 0 HP clears death saves and Unconscious | HR §6 |
-| `set_temp_hp(n)` | temp HP does not stack: keep the higher | full 5e, one line |
-| `spend_resource(id, n)` / `spend_slot(level)` | fails if none left | HR §5 |
+| `damage(n)` | temp HP first, then HP; at 0 HP: Unconscious, death saves start; damage at 0 HP adds one failure; triggers a Concentration reminder (DC = max(10, n/2)) | HR §5, §6 |
+| `heal(n)` | lowers `damage_taken`, never below 0; from 0 HP clears death saves and Unconscious | HR §6 |
+| `set_temp_hp(n)` | temp HP does not stack: keep the higher | full 5e, not in House Rules yet: add one line there before implementing |
+| `spend_resource(id, n)` / `spend_slot(level)` / `spend_pact_slot()` | fails if none left; a pact slot is cast at the pact table's slot level | HR §5 |
 | `restore_resource` / `restore_slot` | GM-only at the command layer (trust rule) | pre-production §2 |
-| `short_rest(hit_dice_rolls)` | each roll + Con mod heals (min 0 per die); resources with `short_rest` recharge; pact slots refill | HR §7 |
+| `short_rest(hit_dice_rolls)` | each roll + Con mod heals (min 0 per die); resources with `short_rest` recharge; `pact_slots_spent` resets | HR §7 |
 | `long_rest()` | full HP, all Hit Dice back, all slots and resources, temp HP to 0, death saves reset | HR §7 |
 | `death_save(d20)` | 10+ success, ≤9 failure, 1 = two failures, 20 = up at 1 HP; 3 successes = stable; 3 failures = **dead only if the fight is marked deadly**, otherwise stable + a "bedel" notice to the GM | HR §6 (house) |
 | `add_condition` / `remove_condition` | | HR conditions |
@@ -211,5 +212,5 @@ The "deadly fight" flag lives in `CampaignSettings` as a switch the GM turns on 
 
 1. **HP at level-up follows HR §8 as written:** the player takes the class's fixed number + Con mod (Fighter 6, Wizard 4...) or rolls the class Hit Die + Con mod and keeps the result. The phone offers both; the server rolls.
 2. **Condition effects:** the MVP shows the condition on the character card with its Turkish text. Automatic effects (e.g. a Poisoned character's roll request comes pre-set to Disadvantage) are a planned follow-up after the MVP is played; the `ConditionId` content gets an optional `effects` field then, with no data migration.
-3. **MVP content:** the classes the four players actually picked, levels 1-5, plus everything every character needs (all conditions, skills, actions, armor and weapon tables). A new class is added as content when a player picks it.
+3. **MVP content:** the classes the players pick (no characters exist yet), added as they are chosen, levels 1-5, plus everything every character needs (all conditions, skills, actions, armor and weapon tables). 
 4. **Content format: YAML.** It allows comments, reads like plain text in a diff, matches the frontmatter the adventure folders use (ADR-11), and `serde_yaml`-style crates read it into the same Rust types. JSON stays the wire and save format.
