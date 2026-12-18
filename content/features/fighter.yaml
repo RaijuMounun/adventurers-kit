@@ -1,0 +1,89 @@
+# Fighter features, levels 1-5 (SRD 5.2.1). Turkish text in our own words.
+
+- id: feature.fighter.fighting_style
+  name: Fighting Style
+  source: srd
+  level: 1
+  text_tr: >
+    Bir dövüş tarzında ustalaşırsın: bir Fighting Style feat'i seçersin (Archery, Defense,
+    Great Weapon Fighting, Two-Weapon Fighting). Yeni oyuncuya önerilen Defense.
+    Her level atladığında seçtiğin tarzı başka biriyle değiştirebilirsin.
+
+- id: feature.fighter.second_wind
+  name: Second Wind
+  source: srd
+  level: 1
+  action_type: bonus_action
+  text_tr: >
+    Bonus Action ile soluklanırsın ve 1d10 + Fighter level'ın kadar HP geri kazanırsın.
+    Short Rest'te bir hakkın geri gelir, Long Rest'te hepsi.
+  resource:
+    max: {by_level: [2, 2, 2, 3, 3]}
+    recharge: { short_rest: one, long_rest: all }
+
+- id: feature.fighter.weapon_mastery
+  name: Weapon Mastery
+  source: srd
+  level: 1
+  text_tr: >
+    Seçtiğin silah türlerinin Weapon Mastery etkisini kullanabilirsin.
+    Level 1-3'te 3 silah, level 4'ten itibaren 4 silah seçersin.
+    Her Long Rest'ten sonra bu seçimlerden birini değiştirebilirsin.
+    Silahın etkisi kağıtta silah satırında yazar.
+
+- id: feature.fighter.action_surge
+  name: Action Surge
+  source: srd
+  level: 2
+  text_tr: >
+    Kendi turunda bir action daha yaparsın: iki kez Attack, ya da Attack ve Dash gibi.
+    Bu ekstra action ile büyü yapamazsın (Magic action olmaz).
+    Kullandıktan sonra Short ya da Long Rest'e kadar tekrar kullanamazsın.
+  resource:
+    max: 1
+    recharge: { short_rest: all, long_rest: all }
+
+- id: feature.fighter.tactical_mind
+  name: Tactical Mind
+  source: srd
+  level: 2
+  text_tr: >
+    Bir check'i tutturamazsan bir Second Wind hakkını harcayıp 1d10 atabilir ve sonucu check'ine ekleyebilirsin.
+    Bu sefer HP kazanmazsın. Eklemeye rağmen check yine başarısız olursa hak harcanmaz.
+  uses_resource: feature.fighter.second_wind
+
+- id: feature.fighter.extra_attack
+  name: Extra Attack
+  source: srd
+  level: 5
+  text_tr: >
+    Attack action'ı yaptığında bir yerine iki kez saldırırsın.
+
+- id: feature.fighter.tactical_shift
+  name: Tactical Shift
+  source: srd
+  level: 5
+  text_tr: >
+    Second Wind'i Bonus Action ile kullandığında, Speed'inin yarısı kadar hareket edebilirsin.
+    Bu hareket sırasında düşmanlar sana Opportunity Attack yapamaz.
+
+- id: feature.fighter.champion.improved_critical
+  name: Improved Critical
+  source: srd
+  level: 3
+  text_tr: >
+    Silahla ya da çıplak elle yaptığın saldırılarda d20'den 19 ya da 20 gelirse Critical Hit olur.
+  modifiers:
+    - { target: crit_range, value: 19 }
+
+- id: feature.fighter.champion.remarkable_athlete
+  name: Remarkable Athlete
+  source: srd
+  level: 3
+  text_tr: >
+    Initiative zarlarını ve Strength (Athletics) check'lerini Advantage ile atarsın.
+    Bir Critical Hit vurduğun anda Speed'inin yarısı kadar hareket edebilirsin,
+    bu hareket sırasında düşmanlar sana Opportunity Attack yapamaz.
+  modifiers:
+    - { target: initiative, advantage: true }
+    - { target: skill.athletics, advantage: true }

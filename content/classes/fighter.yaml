@@ -1,0 +1,48 @@
+# Fighter, levels 1-5, and its SRD subclass (SRD 5.2.1). Turkish text in our own words.
+
+- id: class.fighter
+  name: Fighter
+  source: srd
+  text_tr: >
+    Silah ve zırh ustası. Her silahı kullanır, her zırhı giyer.
+    Kavgada en uzun ayakta kalan, en çok vuran karakterdir.
+  hit_die: 10
+  hp_fixed_per_level: 6          # HR §8
+  primary_abilities: [str, dex]
+  save_profs: [str, con]
+  skill_choices:
+    count: 2
+    from: [skill.acrobatics, skill.animal_handling, skill.athletics, skill.history, skill.insight,
+           skill.intimidation, skill.persuasion, skill.perception, skill.survival]
+  weapon_training: [simple, martial]
+  armor_training: [light, medium, heavy, shield]
+  spellcasting: null
+  levels:
+    1:
+      features: [feature.fighter.fighting_style, feature.fighter.second_wind, feature.fighter.weapon_mastery]
+      choices:
+        - { type: feat, category: fighting_style, count: 1 }
+        - { type: weapon_mastery, count: 3 }
+    2:
+      features: [feature.fighter.action_surge, feature.fighter.tactical_mind]
+    3:
+      choices:
+        - { type: subclass }
+    4:
+      choices:
+        - { type: asi_or_feat }
+        - { type: weapon_mastery, count: 1 }   # one more weapon: 3 -> 4
+    5:
+      features: [feature.fighter.extra_attack, feature.fighter.tactical_shift]
+  subclasses: [subclass.fighter.champion]
+
+- id: subclass.fighter.champion
+  name: Champion
+  class: class.fighter
+  source: srd
+  text_tr: >
+    Bedenini ve tekniğini mükemmelleştirmeye adanmış savaşçı.
+    Daha sık Critical Hit vurur, daha çevik ve atletiktir.
+  levels:
+    3:
+      features: [feature.fighter.champion.improved_critical, feature.fighter.champion.remarkable_athlete]

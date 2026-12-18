@@ -46,10 +46,36 @@ for path in sorted(ROOT.rglob("*.yaml")):
         ids[eid] = where
         entries.append((where, entry))
 
+REF_RE = re.compile(
+    r"^(class|subclass|feature|feat|skill|mastery|weapon|armor|condition|action|spell|species|background)\.[a-z0-9_.]+$"
+)
+
+
+def walk(value, where, own_id):
+    """Every string that looks like a content id must exist."""
+    if isinstance(value, dict):
+        for v in value.values():
+            walk(v, where, own_id)
+    elif isinstance(value, list):
+        for v in value:
+            walk(v, where, own_id)
+    elif isinstance(value, str) and value != own_id and REF_RE.match(value) and value not in ids:
+        errors.append(f"{where}: unknown reference '{value}'")
+
+
 for where, entry in entries:
-    ref = entry.get("mastery")
-    if ref and ref not in ids:
-        errors.append(f"{where}: unknown mastery '{ref}'")
+    walk(entry, where, entry.get("id"))
+
+# Class and subclass level tables: every listed feature exists, with a matching level.
+by_id = {e["id"]: e for _, e in entries}
+for where, entry in entries:
+    for lvl, row in (entry.get("levels") or {}).items():
+        for fid in (row or {}).get("features", []):
+            feat = by_id.get(fid)
+            if feat is None:
+                errors.append(f"{where}: level {lvl} lists unknown feature '{fid}'")
+            elif feat.get("level") != lvl:
+                errors.append(f"{where}: '{fid}' is listed at level {lvl} but says level {feat.get('level')}")
 
 if errors:
     print("\n".join(errors))

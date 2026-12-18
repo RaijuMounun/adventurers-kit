@@ -7,7 +7,7 @@ Content files describe game rules as data (spec 01, section 4). The engine reads
 | Layer | Where | What |
 | :- | :- | :- |
 | SRD | `content/` in this repo | SRD 5.2.1 material only (CC-BY 4.0). |
-| Local pack | `%APPDATA%\AdventurersKit\content\` (never committed) | 2024 Player's Handbook material, written as short Turkish explanations in our own words with `source: "phb p.<page>"`. |
+| Local pack | Folder set in the app's settings; this table keeps it in the private trpg repo under `app-content/`. Never committed to this public repo. | 2024 Player's Handbook material, written as short Turkish explanations in our own words with `source: "phb p.<page>"`. |
 
 Both layers use this schema. An entry in the local pack with the same `id` replaces the SRD entry; a new `id` adds one.
 
@@ -86,6 +86,77 @@ Abilities: `str`, `dex`, `con`, `int`, `wis`, `cha`.
 
 `spell_slots.yaml` holds the slot tables by class level (`full`, `half`, `pact`). `weapon_masteries.yaml` holds the eight mastery properties.
 
-### Classes, features, spells, species, backgrounds, feats
+### `class.*` (`classes/<class>.yaml`)
 
-Shapes are in spec 01 (sections 4.2 and 4.3). Their exact field lists are added here together with the first class content.
+| Field | Notes |
+| :- | :- |
+| `hit_die` | 6, 8, 10 or 12. |
+| `hp_fixed_per_level` | The fixed HP per level after level 1 (House Rules §8). |
+| `primary_abilities` | Shown as advice at character creation. |
+| `save_profs` | Two abilities. |
+| `skill_choices` | `{count, from: [skill ids]}`. |
+| `weapon_training` | `simple`, `martial`, or weapon ids. |
+| `armor_training` | `light`, `medium`, `heavy`, `shield`. |
+| `spellcasting` | `null`, or `{ability, table: full \| half \| pact, cantrips: <formula>, prepared: <formula>, list: <spell list id>}`. |
+| `levels` | Map of class level (1-5) to `{features: [feature ids], choices: [...]}`. |
+| `subclasses` | Subclass ids. |
+
+**Choices** a level asks the player to make. Each choice belongs to the level where the pick happens; the level-up plan (spec 01) reads only the new level's entry, so a pick that recurs (a fourth mastery weapon at level 4) is listed again at that level:
+
+| `type` | Extra fields | Meaning |
+| :- | :- | :- |
+| `feat` | `category`, `count` | Pick feats of that category (e.g. `fighting_style`). |
+| `weapon_mastery` | `count` | Pick this many more weapons whose mastery the character can use. |
+| `subclass` | | Pick one of the class's subclasses. |
+| `asi_or_feat` | | Ability Score Improvement or a general feat (House Rules §8, level 4). |
+| `skills` | `count`, `from` | Extra skill proficiencies. |
+| `expertise` | `count` | Expertise in skills the character is proficient in. |
+| `spells` | `count`, `list`, `max_level` | New spells known or prepared. |
+
+### `subclass.*` (in the class file)
+
+| Field | Notes |
+| :- | :- |
+| `class` | The class id. |
+| `levels` | Same shape as the class's `levels`. |
+
+### `feature.*` (`features/<class>.yaml`)
+
+| Field | Notes |
+| :- | :- |
+| `level` | Class level the feature comes at. |
+| `action_type` | Optional: `action`, `bonus_action`, `reaction`. |
+| `resource` | Optional: `{max: <formula>, recharge: {short_rest: none \| one \| all, long_rest: all}}`. Gets a "use" button. |
+| `uses_resource` | Optional: id of another feature whose uses this one spends (e.g. Tactical Mind spends Second Wind). |
+| `modifiers` | Optional list, see below. |
+
+### `feat.*` (`feats/*.yaml`)
+
+| Field | Notes |
+| :- | :- |
+| `category` | `origin`, `general`, `fighting_style`, `epic_boon`. |
+| `prerequisite` | Optional, e.g. `{level: 4}`. |
+| `repeatable` | Optional, `true` if it can be taken more than once. |
+| `modifiers` | Optional list, see below. |
+
+### Modifiers
+
+A modifier changes a derived number (spec 01, section 5). Each is `{target, value}` or `{target, advantage: true}`, with an optional `when`.
+
+| `target` | Meaning |
+| :- | :- |
+| `ac` | Armor Class. |
+| `initiative` | Initiative. |
+| `speed` | Speed in metres. |
+| `crit_range` | Lowest d20 roll that is a Critical Hit (`value: 19`). |
+| `ranged_weapon_attack`, `melee_weapon_attack` | Attack rolls with that kind of weapon. |
+| `skill.<name>` | One skill's checks. |
+| `save.<ability>` | One saving throw. |
+
+Several modifiers on one target: numbers add up, `crit_range` takes the lowest value, `advantage` is a flag (more than one source still means one Advantage).
+
+`when`: `wearing_armor`, `no_armor`, `no_heavy_armor`, `no_shield`. A modifier the engine cannot apply yet is still shown in the feature's text; the GM applies it.
+
+### Spells, species, backgrounds
+
+Field lists are added with the first content of each kind.
